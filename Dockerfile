@@ -1,10 +1,11 @@
-FROM node:21-slim as dep
+FROM node:24-slim as dep
 
 COPY package.json package-lock.json ./
-
+RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ \
+    && rm -rf /var/lib/apt/lists/*
 RUN npm install --production
 
-FROM node:21-slim
+FROM node:24-slim
 RUN groupadd -r --gid 1007 dockerrunner && useradd -r -g dockerrunner dockerrunner
 WORKDIR /app
 COPY --from=dep /node_modules ./node_modules
