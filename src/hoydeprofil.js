@@ -14,7 +14,7 @@ const gpxTemplate = `<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
 async function diagram(points) {
     try {
         const callbackUrl = "https://punkt.test.artsdatabanken.no/v1/gpx?punkter=" + points
-        const url = "http://openwps.statkart.no/skwms1/wps.elevation2?request=Execute&service=WPS&version=1.0.0&identifier=elevationChart&datainputs=gpx=@xlink:href=" + callbackUrl
+        const url = "https://wps.geonorge.no/skwms1/wps.elevation2?request=Execute&service=WPS&version=1.0.0&identifier=elevationChart&datainputs=gpx=@xlink:href=" + callbackUrl
         const res = await fetch(url)
         const xml = await res.text()
         const error = xml.match(/ExceptionText>(?<msg>.*?)\</)
@@ -32,7 +32,7 @@ async function json(points) {
     try {
         const callbackUrl = "https://punkt.test.artsdatabanken.no/v1/gpx?punkter=" + points
         //const callbackUrl = "http://punkt.test.artsdatabanken.no/gpx.xml"
-        const url = "http://openwps.statkart.no/skwms1/wps.elevation2?request=Execute&service=WPS&version=1.0.0&identifier=elevationJSON&datainputs=gpx=@xlink:href=" + callbackUrl
+        const url = "https://wps.geonorge.no/skwms1/wps.elevation2?request=Execute&service=WPS&version=1.0.0&identifier=elevationJSON&datainputs=gpx=@xlink:href=" + callbackUrl
         const res = await fetch(url)
         const xml = await res.text()
         const error = xml.match(/ExceptionText>(?<msg>.*?)\</)
