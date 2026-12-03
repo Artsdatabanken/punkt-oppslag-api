@@ -17,7 +17,7 @@ const leggTilNaturtypeMeta = (kl, index) => {
 async function query(lng, lat, index) {
     try {
         // TODO: Test/prod switch
-        const url = `https://forvaltningsportalapi.test.artsdatabanken.no/rpc/punkt?lat=${lat}&lng=${lng}`
+        const url = `https://okologiskegrunnkartapi.test.artsdatabanken.no/rpc/punkt?lat=${lat}&lng=${lng}`
         const res = await fetch(url)
         const json = await res.json()
         json.forEach(e => {
