@@ -1,6 +1,6 @@
 import log from "log-less-fancy";
 import path from "path";
-import sqlite3 from "sqlite3";
+import { DatabaseSync } from "node:sqlite";
 import reproject from "./reproject.js";
 import fs from "fs";
 
@@ -76,17 +76,16 @@ class Index {
   async getTile(key) {
     log().debug(`Read tile ${key}`);
     const sql = "SELECT tile_data FROM tiles WHERE key=?";
-    return await this.readdb(sql, [key]);
+    const row = await this.readdb(sql, [key]);
+    if (row && row.tile_data instanceof Uint8Array) {
+      row.tile_data = Buffer.from(row.tile_data);
+    }
+    return row;
   }
 
   async readdb(sql, args = []) {
     log().debug("SQL   : " + sql);
-    return new Promise((resolve, reject) => {
-      this.db.get(sql, args, (err, row) => {
-        if (err) return reject(err);
-        return resolve(row);
-      });
-    });
+    return this.db.prepare(sql).get(...args);
   }
 
   load() {
@@ -128,9 +127,7 @@ class Index {
   openDatabase(buildPath) {
     const sqlitePath = path.join(buildPath, "index.sqlite");
     log().info("Reading tiles from " + sqlitePath);
-    return new sqlite3.Database(sqlitePath, sqlite3.OPEN_READ, err => {
-      if (err) throw new Error(err);
-    });
+    return new DatabaseSync(sqlitePath, { readOnly: true });
   }
 }
 
