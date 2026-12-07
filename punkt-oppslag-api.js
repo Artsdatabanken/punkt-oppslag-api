@@ -33,7 +33,7 @@ app.use(function (req, res, next) {
     "Accept, Authorization, Content-Type, X-Requested-With"
   );
   if (req.method === "OPTIONS") {
-    return res.send(200);
+    return res.sendStatus(200);
   } else {
     return next();
   }
@@ -47,7 +47,8 @@ index.load();
 routes(app, index);
 swagger.init(app);
 
-app.listen(port, () => {
+app.listen(port, err => {
+  if (err) throw err;
   log().info("Server root directory " + index.rootDirectory);
   log().info("Server listening on port " + port);
 });
