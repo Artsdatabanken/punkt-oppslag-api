@@ -65,7 +65,7 @@ export default function (app, index) {
       if (!node) return next();
       res.setHeader("Content-Type", "application/json");
       res.send(node.tile_data);
-    });
+    }).catch(next);
   });
 
   app.get("/v1/punkt", (req, res, next) => {
