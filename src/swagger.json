@@ -128,7 +128,7 @@
     "/hoydeprofil/diagram": {
       "get": {
         "summary": "Lager høydeprofil visualisering i PNG-format.",
-        "description": "Returnerer en json med URLen til bildet.  Se https://www.kartverket.no/data/Hoydeprofil/",
+        "description": "Returnerer en json med URLen til bildet.  Se https://www.kartverket.no/api-og-data/terrengdata eller https://ws.geonorge.no/hoydedata/v1/",
         "operationId": "getHoydeprofilDiagram",
         "produces": [
           "application/json"
@@ -156,7 +156,7 @@
     "/hoydeprofil/json": {
       "get": {
         "summary": "Lager høydeprofil statistikk som JSON.",
-        "description": "Se https://www.kartverket.no/data/Hoydeprofil/",
+        "description": "Se https://www.kartverket.no/api-og-data/terrengdata eller https://ws.geonorge.no/hoydedata/v1/",
         "operationId": "getHoydeprofilJson",
         "produces": [
           "application/json"
