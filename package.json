@@ -4,7 +4,11 @@
   "description": "",
   "main": "punkt-oppslag-api.js",
   "scripts": {
-    "start": "node --trace-deprecation punkt-oppslag-api.js data"
+    "start": "node --trace-deprecation punkt-oppslag-api.js data",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=24"
   },
   "type": "module",
   "keywords": [],
@@ -13,9 +17,9 @@
   "dependencies": {
     "express": "^5.3.0",
     "log-less-fancy": "^1.4.0",
+    "minimist": "^1.2.8",
     "node-fetch": "^3.3.2",
     "proj4": "^2.7.5",
-    "sqlite3": "^5.1.7",
     "swagger-ui-express": "^5.0.0"
   }
 }
